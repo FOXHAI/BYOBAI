@@ -6,4 +6,6 @@ Die Dokumentation wird kostenlos zur Verfügung gestellt. Du darfst sie herunter
 
 Die Erlaubnis ist einfach (nicht ausschließlich) und auf diese Zwecke bezogen. Eine öffentliche Weiterveröffentlichung der Dokumentation selbst oder bearbeiteter Fassungen (einschließlich Übersetzungen) erfordert eine gesonderte Zustimmung des Rechteinhabers, soweit keine gesetzliche Erlaubnis greift. Verlinken auf die offizielle Bezugsquelle ist willkommen. Urheber- und Herkunftshinweise in Kopien erhalten. Fremde Software, Drittinhalte und Assets unterliegen ihren jeweiligen Rechten und Lizenzen. Gesetzlich erlaubte Nutzungen bleiben unberührt.
 
+Für eine gegebenenfalls öffentlich bereitgestellte Fassung auf GitHub gelten zusätzlich die dortigen Nutzungsbedingungen, insbesondere die innerhalb der Plattform eingeräumten Ansichts- und Fork-Rechte. Daraus folgt keine allgemeine Open-Source-Lizenz oder weitergehende Erlaubnis zur Veröffentlichung außerhalb von GitHub.
+
 Offizielle Bezugsquelle und Kontakt: https://flyingfox.space.

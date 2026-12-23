@@ -18,7 +18,7 @@ The goal is not to clone our NAS or install an AI model on it. It is to develop 
 - [Individual chapters](Markdown/)
 - [Example configurations](Beispiele/)
 
-The reference is currently **version 1.6, dated 21 December 2026**. The English technical documentation will follow; this introduction and the separate working guidance are already available in English.
+The reference is currently **version 1.6.1, dated 23 December 2026**. The English technical documentation will follow; this introduction and the separate working guidance are already available in English.
 
 The complete reference describes a Synology DSM environment. The concepts can inform other platforms, but the configurations are not universally transferable. AI clients need compatible interfaces and permissions; cloud providers may process retrieved data. An independent installation on a second NAS has not yet been validated. This is a development reference, not a complete installer or a released standalone BYOBAI application.
 
@@ -39,7 +39,7 @@ The book *Meine KI hatte ein Gedächtnisproblem.* is written for people; the tec
 
 ## Use and responsibility
 
-The documentation is freely accessible for personal and professional use within the terms in [NUTZUNG.md](NUTZUNG.md). It is not released under a general open-source licence. Public redistribution of the documentation or translations requires separate permission where not otherwise permitted by law. Third-party components retain their own licences.
+The documentation is freely accessible for personal and professional use within the terms in [NUTZUNG.md](NUTZUNG.md). It is not released under a general open-source licence. Public redistribution of the documentation or translations requires separate permission where not otherwise permitted by law or by applicable GitHub platform terms. [English terms of use](NUTZUNG_EN.md). Third-party components retain their own licences.
 
 Never publish credentials, private data, or sensitive configuration. The example files contain placeholders. A download does not grant permission to install or change a system.
 

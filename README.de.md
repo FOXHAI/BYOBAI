@@ -18,7 +18,7 @@ Es geht nicht darum, unser NAS zu kopieren oder dort ein KI-Modell zu installier
 - [Einzelkapitel](Markdown/)
 - [Beispielkonfigurationen](Beispiele/)
 
-Die Referenz liegt in **Version 1.6 vom 21. Dezember 2026** vor. Die englische technische Dokumentation folgt; der Einstieg und die separate Arbeitsorientierung sind bereits in beiden Sprachen verfügbar.
+Die Referenz liegt in **Version 1.6.1 vom 23. Dezember 2026** vor. Die englische technische Dokumentation folgt; der Einstieg und die separate Arbeitsorientierung sind bereits in beiden Sprachen verfügbar.
 
 Die konkrete technische Referenz beschreibt eine Synology-DSM-Umgebung. Das Konzept lässt sich auf andere Plattformen übertragen, nicht jedoch ungeprüft die Konfiguration. KI-Clients benötigen geeignete Schnittstellen und Berechtigungen; Cloudanbieter können abgerufene Daten verarbeiten. Eine unabhängige Neuinstallation auf einer zweiten NAS ist noch nicht praktisch abgenommen. Die Dokumentation ist eine Entwicklungsreferenz, kein Komplettinstaller und keine veröffentlichte eigenständige BYOBAI-Software.
 
@@ -39,7 +39,7 @@ Die offizielle Einstiegsseite und Downloads bleiben auf [flyingfox.space/foxbox]
 
 ## Nutzung und Verantwortung
 
-Die Dokumentation ist im Rahmen der [Nutzungsbedingungen](NUTZUNG.md) kostenlos für private und berufliche Arbeit zugänglich. Sie ist nicht unter einer allgemeinen Open-Source-Lizenz veröffentlicht. Eine öffentliche Weiterveröffentlichung der Dokumentation oder ihrer Übersetzungen bedarf einer gesonderten Erlaubnis, soweit keine gesetzliche Erlaubnis greift. Drittkomponenten behalten ihre eigenen Lizenzen.
+Die Dokumentation ist im Rahmen der [Nutzungsbedingungen](NUTZUNG.md) kostenlos für private und berufliche Arbeit zugänglich. Sie ist nicht unter einer allgemeinen Open-Source-Lizenz veröffentlicht. Eine öffentliche Weiterveröffentlichung der Dokumentation oder ihrer Übersetzungen bedarf einer gesonderten Erlaubnis, soweit keine gesetzliche Erlaubnis oder Rechte nach den GitHub-Nutzungsbedingungen greifen. Drittkomponenten behalten ihre eigenen Lizenzen.
 
 Keine Zugangsdaten, privaten Inhalte oder sensiblen Konfigurationen veröffentlichen. Die Beispiele enthalten Platzhalter. Ein Download ist keine Freigabe zur Installation oder Systemänderung.
 

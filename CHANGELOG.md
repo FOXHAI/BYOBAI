@@ -1,12 +1,17 @@
 # Version history / Versionshistorie
 
-## 1.6 — 2026-12-21
+Documentation versions, not software releases. / Dokumentationsstände, keine Software-Releases.
 
-First repository reference baseline / Erster Referenzstand dieses Repositorys.
+| Version | Deutsch | English |
+|---|---|---|
+| 1.1 | Autorenmetadaten, KI-Einstieg, Datei-Meilenstein, Prompt-Injection-Schutzanforderungen und Negativtests. | Attribution metadata, AI entry point, file milestone, prompt-injection safeguards and negative test requirements. |
+| 1.2 | Phase 0, Ausbaustufen, lokales Compose-Beispiel und präzisierte Buchverweise. | Initial planning phase, stages, local Compose example and refined book references. |
+| 1.3 | Synology-Referenzgrenze, lokale stdio- und NAS-/ChatGPT-Wege, 2FA. | Synology reference scope, local stdio versus NAS/ChatGPT pathways, two-factor authentication. |
+| 1.4 | NAS-/ChatGPT-Minimalvorlage, noch keine unabhängige Installation. | NAS/ChatGPT starter template; independent installation not yet validated. |
+| 1.5 | Plattformtransfer, Rollen, minimale serverseitige Werkzeug- und Freigabegrenzen. | Platform transfer, reader roles, minimal server-side tool and approval boundaries. |
+| 1.6 · 21.12.2026 | Getrennte SSE-Sitzungen, begrenzte SFTP-Rückleseprüfung, Host-Werkzeugabgleich. | Separate SSE sessions, bounded SFTP readback verification, host tool inventory refresh. |
+| 1.6.1 · 23.12.2026 | Redaktionelle Revision, präzisierte Nachweisgrenzen, Live-Befund SFTP 1807, zweisprachige Nutzungsinformation. | Editorial revision, clarified evidence limits, SFTP 1807 live observation, bilingual usage information. |
 
-- DE: unabhängige authentifizierte SSE-Sitzungen, Kapazitätsgrenze und koordinierte DSM-Anmeldung; keine Mandantenfähigkeit. DSM-Fehler 1807 und begrenzte Rückleseprüfung; kein automatischer erneuter Upload. Host-Werkzeugliste bei Schemaänderung abgleichen. Referenzbefunde, Quellenstand und offene Prüfungen aktualisiert.
-- EN: independent authenticated SSE sessions, session capacity and coordinated DSM sign-in; not multi-tenant. DSM error 1807 and bounded readback verification; no automatic upload retry. Refresh host tool inventories after schema changes. Updated reference findings, source status and outstanding checks.
+See [chapter 10](Markdown/10_Abnahme.md) and [chapter 12](Markdown/12_Quellen-und-Status.md) for documented observations, sources and open checks. / Siehe Kapitel 10 und 12 für Befunde, Quellen und offene Prüfungen.
 
-The original German reference and example files are preserved from the official V1.6 ZIP. The documentation's historical metadata is retained. The independent build on a second NAS, full combined live tests and negative permission tests remain outstanding as recorded in the reference.
-
-Die deutsche Originalreferenz und die Beispiele sind unverändert aus dem offiziellen V1.6-ZIP übernommen. Historische Dokumentmetadaten bleiben erhalten. Unabhängiger Neuaufbau, vollständige kombinierte Live-Tests und Freigabe-/Negativtests bleiben offene Nachweise gemäß Referenz.
+No new implementation or independent installation is claimed for 1.6.1. / Version 1.6.1 ist keine neue Implementierung oder unabhängige Installationsabnahme.

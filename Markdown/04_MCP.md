@@ -7,14 +7,14 @@ authors:
   - "Reinhard Wedemeyer"
 publisher: "FLYINGFOX CREATIONS"
 website: "https://flyingfox.space"
-version: "1.6"
-date: "2026-12-21"
+version: "1.6.1"
+date: "2026-12-23"
 language: "de"
 document_type: "technical_reference"
 reference_platform: "Synology DSM"
 audience: ["AI", "Human"]
 copyright: "© 2026 Reinhard Wedemeyer"
-status: "review"
+status: "released"
 ---
 
 # 04 · MCP-Werkzeugserver
@@ -22,7 +22,7 @@ status: "review"
 FOXBOX · Dein eigener KI-Arbeitsplatz
 Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
-Version 1.6 · Dezember 2026 · © 2026 Reinhard Wedemeyer
+Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
 Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 

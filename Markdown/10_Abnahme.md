@@ -7,14 +7,14 @@ authors:
   - "Reinhard Wedemeyer"
 publisher: "FLYINGFOX CREATIONS"
 website: "https://flyingfox.space"
-version: "1.6"
-date: "2026-12-21"
+version: "1.6.1"
+date: "2026-12-23"
 language: "de"
 document_type: "technical_reference"
 reference_platform: "Synology DSM"
 audience: ["AI", "Human"]
 copyright: "© 2026 Reinhard Wedemeyer"
-status: "review"
+status: "released"
 ---
 
 # 10 · Abnahme und Nachweisgrenzen
@@ -22,7 +22,7 @@ status: "review"
 FOXBOX · Dein eigener KI-Arbeitsplatz
 Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
-Version 1.6 · Dezember 2026 · © 2026 Reinhard Wedemeyer
+Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
 Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
@@ -72,7 +72,11 @@ Der aktuelle Referenzstand für Mehrsitzungsbetrieb und SFTP-Rücklesen wurde lo
 
 Im produktiven Referenzbetrieb gelang nach einer anfänglichen Zeitüberschreitung ein authentifizierter Drive-Lesezugriff; zwei parallele Live-Aufrufe auf unterschiedliche Ordner lieferten Ergebnisse. Dass diese Aufrufe aus zwei unabhängigen Chats stammten, ist nicht nachgewiesen. Ein echter Zwei-Chat-Test bleibt offen.
 
-SFTP: Der besondere 1807-Fall wurde in einem vorherigen Referenzstand praktisch abgenommen. Acht vorhandene Dateien wurden im Rahmen einer Bestandskontrolle verglichen, ohne erneut zu schreiben. Im aktuellen zusammengeführten Stand gelang die Live-Profilliste, die Wurzelliste lieferte jedoch einen nicht wiederholbaren API-Fehler. Es wurde weder ein Schreibversuch noch eine automatische Wiederholung ausgelöst. Ein vollständiger neuer Live-Upload mit Rückleseprüfung im aktuellen Stand bleibt offen.
+SFTP: Der besondere 1807-Fall wurde in einem vorherigen Referenzstand praktisch abgenommen. Acht vorhandene Dateien wurden im Rahmen einer Bestandskontrolle verglichen, ohne erneut zu schreiben. Im aktuellen zusammengeführten Stand gelang die Live-Profilliste, die Wurzelliste lieferte jedoch einen nicht wiederholbaren API-Fehler. Es wurde weder ein Schreibversuch noch eine automatische Wiederholung ausgelöst. Zu diesem Zeitpunkt blieb ein vollständiger neuer Live-Upload mit Rückleseprüfung im aktuellen Stand offen. Siehe ergänzenden Live-Befund vom 23.12.2026.
+
+## Ergänzender Live-Befund vom 23.12.2026
+
+Ein erster genehmigter Uploadplan für zwei öffentliche HTML-Dateien scheiterte bei der Vorprüfung ohne Schreibversuch. Beide Originaldateien wurden unabhängig rückgelesen und per Hash bestätigt. Ein neuer Plan mit zwei neuen menschlichen Freigaben wurde anschließend erfolgreich ausgeführt: zwei Schreibaufrufe und zwei verifizierte Zielpfade. Bei einer Datei trat HTTP 200 mit DSM-Fehler 1807 auf; die gespeicherte Warnung wurde durch die Rückleseprüfung als verifiziert bestätigt. Es erfolgte kein automatischer erneuter Upload. Dies ist ein praktischer Nachweis des konkreten Ausnahmefalls im Referenzbetrieb, kein allgemeiner Nachweis aller SFTP-Operationen oder der Zielumgebung. Die aktuelle Image-Identität wurde bei diesem Live-Test nicht separat geprüft; die vollständige kombinierte Abnahme, der unabhängige Zwei-Chat-Test und der Neuaufbau auf einer zweiten NAS bleiben offen.
 
 ### Zielprüfungen für den neuen Referenzstand
 
