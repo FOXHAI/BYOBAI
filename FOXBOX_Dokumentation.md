@@ -523,7 +523,7 @@ Der Launcher in Schritt 3 erzeugt einen neuen Container je Prozessstart und entf
 
 Für unbeaufsichtigten Betrieb muss die Kontorichtlinie ausdrücklich geklärt werden. Bevorzugt eine tatsächlich implementierte und geprüfte Gerätefreigabe mit einem getrennten, eng begrenzten, geschützten persistenten Zustandsbereich. Ein Volume allein schafft keine Gerätefreigabe; Upstream enthält die historische FOXBOX-Erweiterung nicht automatisch. Ein gezielter beschreibbarer Mount kann bei nachgewiesener Unterstützung trotz schreibgeschützter Root und --rm bestehen bleiben; die Vorlage liefert diesen Adapter und Mount nicht.
 
-Die Upstream-.env.example erwähnt für unbeaufsichtigte Anmeldung ein Dienstkonto ohne 2FA, während ältere Upstream-Texte App-Passwörter empfehlen. Diese widersprüchlichen Angaben sind kein Nachweis einer DSM-Funktion und keine Empfehlung, 2FA abzuschalten. Ist nach geltender Kontorichtlinie und Sicherheitsprüfung kein geeigneter Weg verfügbar, stoppe und kläre eine alternative Anbindung. Menschliche und administrative Konten bleiben unverändert geschützt. Geheimwerte nicht in Chat, Git, Logs oder öffentlich sichtbare Compose-Ausgaben kopieren.
+Die Upstream-.env.example erwähnt für unbeaufsichtigte Anmeldung ein Dienstkonto ohne 2FA, während ältere Upstream-Texte App-Passwörter empfehlen. Diese widersprüchlichen Upstream-Angaben sind ausdrücklich keine Anweisung dieser Referenz und kein Nachweis einer DSM-Funktion. Die Regel für beide Minimalwege und Erweiterungen lautet: 2FA nicht abschalten; eine unterstützte, vom Menschen autorisierte Gerätefreigabe nach [05a_Transport_und_Anmeldung.md](#05a_transport_und_anmeldung) erst nach echter Prüfung einsetzen. Ist nach geltender Kontorichtlinie und Sicherheitsprüfung kein geeigneter Weg verfügbar, stoppe und kläre eine alternative Anbindung. Menschliche und administrative Konten bleiben unverändert geschützt. Geheimwerte nicht in Chat, Git, Logs oder öffentlich sichtbare Compose-Ausgaben kopieren.
 
 ```text
 # Copy to .env.local and replace these values locally.
@@ -1032,7 +1032,7 @@ Der dokumentierte Tunnel verwendet einen benannten Kanal und startet darin ein s
 Der dokumentierte OpenAI-Weg benötigt ausgehende Verbindung, keine dafür neu eingerichtete eingehende Routerfreigabe. Eine öffentliche Kalenderroute ist eine andere Funktion. Bei anderen Hosts lokale stdio-Anbindung, privaten Netzwerkzugang oder authentifizierten Remote-Transport nach deren realer Unterstützung auswählen; nicht den OpenAI-Tunnel kopieren.
 
 ## DSM-Gerätefreigabe
-Der später dokumentierte Referenzstand unterstützt eine einmalig autorisierte Geräteanmeldung mit privater persistenter Gerätekennung. Eigene Freigabe mit dem Menschen durchführen, Folgelogin unabhängig prüfen und einen Widerrufsweg dokumentieren. OTP nicht dauerhaft in Umgebungsdateien halten. Gerätekennung gehört in einen ausschließlich dafür vorgesehenen privaten Mount.
+Der erweiterte eigene FOXBOX-Referenzadapter unterstützt eine einmalig autorisierte Geräteanmeldung mit privater persistenter Gerätekennung. Die öffentlichen Minimalbeispiele 03b und 03c liefern diese Erweiterung nicht mit. Für alle Zielsysteme gilt: 2FA nicht abschalten und eine alternative Anbindung oder einen menschlich ausgeführten Anmeldeweg wählen, wenn der konkrete Client keine sichere, geprüfte Gerätefreigabe unterstützt. Historische widersprüchliche Upstream-Empfehlungen sind keine Installationsanweisung. Eigene Freigabe mit dem Menschen durchführen, Folgelogin unabhängig prüfen und einen Widerrufsweg dokumentieren. OTP nicht dauerhaft in Umgebungsdateien halten. Gerätekennung gehört in einen ausschließlich dafür vorgesehenen privaten Mount.
 
 Die Browseranmeldung des Gedächtnisses verwendet dagegen einen eigenen Webschlüssel. Der Gedankenraum prüft in seiner Referenz ein zugelassenes menschliches DSM-Konto und erzeugt danach eine eigene Sitzung. Diese Mechanismen nicht unter einer vermeintlich gemeinsamen Anmeldung zusammenfassen.
 
@@ -1549,7 +1549,7 @@ Eine getrennte Synology schafft eine nachvollziehbare Arbeitsgrenze, ist jedoch 
 
 ## Berechtigungen und Identitäten
 
-- Normales KI-Dienstkonto ohne administrative Rechte. Nur ausdrücklich benötigte Anwendungen, Shares und Funktionen.
+- Normales KI-Dienstkonto ohne administrative Rechte. Nur ausdrücklich benötigte Anwendungen, Shares und Funktionen. Bei mehreren KI-Clients möglichst getrennte, widerrufbare Dienstidentitäten und Transportzugänge mit minimalen, anfangs ausschließlich lesenden Rechten planen. Separate SSE-Sitzungen allein belegen keine Identitäts- oder Mandantentrennung. Erst nach geprüften Zugriffssperren und unabhängiger menschlicher Freigabe weitere Rechte erteilen.
 - Administratorzugang getrennt und auf konkrete Einrichtung/Wartung begrenzen. Nicht als MCP-Werkzeug für den Alltag veröffentlichen.
 - Rechte am NAS, in den Anwendungen und im Werkzeugserver unabhängig durchsetzen. Werkzeugbeschreibung oder Modellinstruktion ersetzt keine serverseitige Prüfung.
 - Geheimwerte nur über einen geschützten lokalen Eingabe- und Speicherweg. Dienstpasswort, MCP-Token, Transport-Runtime-Schlüssel und Browserauthentifizierung getrennt halten. Für jede Rolle minimal benötigte Rechte.
@@ -1835,7 +1835,7 @@ Die Referenz ist kein universeller Installer. Ein vollständiger Neuaufbau auf e
 - 1.4: NAS-/ChatGPT-Minimalvorlage 03c aus der erprobten Architektur; öffentliche Komponenten-Kombination noch nicht unabhängig installiert.
 - 1.5: Plattformtransfer 00a, Rollen von Mensch und KI, minimale serverseitige Werkzeug- und Freigabegrenze.
 - 1.6: getrennte MCP-SSE-Sitzungen, begrenzte SFTP-Rückleseprüfung und Abgleich der Host-Werkzeugliste nach Schemaänderungen.
-- 1.6.1 (23.12.2026): redaktionell überarbeiteter Veröffentlichungsstand, präzisierte Quellen- und Nachweisgrenzen, ergänzter Live-Befund zum SFTP-Fehler 1807, zweisprachige Nutzungsinformation. Keine neue Implementierung oder universelle Installationsabnahme.
+- 1.6.1 (23.12.2026): redaktionell überarbeiteter Veröffentlichungsstand, präzisierte Quellen- und Nachweisgrenzen, ergänzter Live-Befund zum SFTP-Fehler 1807, zweisprachige Nutzungsinformation, Präzisierung der 2FA-Regel und der Identitätsgrenzen bei mehreren KI-Clients. Keine neue Implementierung oder universelle Installationsabnahme.
 
 Die Referenzbefunde vom 21.12.2026 wurden mit den internen Update- und Abnahmeprotokollen der eigenen FOXBOX abgeglichen. Die Zahlen in Kapitel 10 bezeichnen dokumentierte automatisierte Prüfungen einschließlich simulierter DSM-Anmeldung, nicht unabhängige Installationen oder Herstellerzertifizierungen. Der ergänzende Live-Befund vom 23.12.2026 ist ein beobachteter Einzeltest mit protokolliertem Planstatus und Rückleseprüfung. Rohprotokolle mit internen Betriebsinformationen werden nicht mitgeliefert; externe Leser können die beschriebenen Nachweise deshalb nicht unabhängig anhand der Rohdaten reproduzieren.
 

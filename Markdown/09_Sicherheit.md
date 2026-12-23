@@ -37,7 +37,7 @@ Eine getrennte Synology schafft eine nachvollziehbare Arbeitsgrenze, ist jedoch 
 
 ## Berechtigungen und Identitäten
 
-- Normales KI-Dienstkonto ohne administrative Rechte. Nur ausdrücklich benötigte Anwendungen, Shares und Funktionen.
+- Normales KI-Dienstkonto ohne administrative Rechte. Nur ausdrücklich benötigte Anwendungen, Shares und Funktionen. Bei mehreren KI-Clients möglichst getrennte, widerrufbare Dienstidentitäten und Transportzugänge mit minimalen, anfangs ausschließlich lesenden Rechten planen. Separate SSE-Sitzungen allein belegen keine Identitäts- oder Mandantentrennung. Erst nach geprüften Zugriffssperren und unabhängiger menschlicher Freigabe weitere Rechte erteilen.
 - Administratorzugang getrennt und auf konkrete Einrichtung/Wartung begrenzen. Nicht als MCP-Werkzeug für den Alltag veröffentlichen.
 - Rechte am NAS, in den Anwendungen und im Werkzeugserver unabhängig durchsetzen. Werkzeugbeschreibung oder Modellinstruktion ersetzt keine serverseitige Prüfung.
 - Geheimwerte nur über einen geschützten lokalen Eingabe- und Speicherweg. Dienstpasswort, MCP-Token, Transport-Runtime-Schlüssel und Browserauthentifizierung getrennt halten. Für jede Rolle minimal benötigte Rechte.

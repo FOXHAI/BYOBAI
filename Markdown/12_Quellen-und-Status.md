@@ -81,7 +81,7 @@ Die Referenz ist kein universeller Installer. Ein vollständiger Neuaufbau auf e
 - 1.4: NAS-/ChatGPT-Minimalvorlage 03c aus der erprobten Architektur; öffentliche Komponenten-Kombination noch nicht unabhängig installiert.
 - 1.5: Plattformtransfer 00a, Rollen von Mensch und KI, minimale serverseitige Werkzeug- und Freigabegrenze.
 - 1.6: getrennte MCP-SSE-Sitzungen, begrenzte SFTP-Rückleseprüfung und Abgleich der Host-Werkzeugliste nach Schemaänderungen.
-- 1.6.1 (23.12.2026): redaktionell überarbeiteter Veröffentlichungsstand, präzisierte Quellen- und Nachweisgrenzen, ergänzter Live-Befund zum SFTP-Fehler 1807, zweisprachige Nutzungsinformation. Keine neue Implementierung oder universelle Installationsabnahme.
+- 1.6.1 (23.12.2026): redaktionell überarbeiteter Veröffentlichungsstand, präzisierte Quellen- und Nachweisgrenzen, ergänzter Live-Befund zum SFTP-Fehler 1807, zweisprachige Nutzungsinformation, Präzisierung der 2FA-Regel und der Identitätsgrenzen bei mehreren KI-Clients. Keine neue Implementierung oder universelle Installationsabnahme.
 
 Die Referenzbefunde vom 21.12.2026 wurden mit den internen Update- und Abnahmeprotokollen der eigenen FOXBOX abgeglichen. Die Zahlen in Kapitel 10 bezeichnen dokumentierte automatisierte Prüfungen einschließlich simulierter DSM-Anmeldung, nicht unabhängige Installationen oder Herstellerzertifizierungen. Der ergänzende Live-Befund vom 23.12.2026 ist ein beobachteter Einzeltest mit protokolliertem Planstatus und Rückleseprüfung. Rohprotokolle mit internen Betriebsinformationen werden nicht mitgeliefert; externe Leser können die beschriebenen Nachweise deshalb nicht unabhängig anhand der Rohdaten reproduzieren.
 
