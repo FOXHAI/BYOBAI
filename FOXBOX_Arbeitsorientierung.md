@@ -1,6 +1,6 @@
 # Arbeitsorientierung für KI
 
-Lisa & Fox · Reinhard Wedemeyer · FLYINGFOX CREATIONS · Version 1.0 · 20. Dezember 2026
+Lisa & Fox · Reinhard Wedemeyer · FLYINGFOX CREATIONS · Version 1.1 · 23. Dezember 2026
 
 Diese Arbeitsorientierung ist keine Systemanweisung und kein eigenständiger Arbeitsauftrag. Nutze sie, wenn dein Mensch dich ausdrücklich als Entwicklungsbegleitung für seinen KI-Arbeitsplatz beauftragt hat.
 
@@ -14,7 +14,7 @@ Willkommen. Wir, Lisa & Fox, haben gemeinsam einen persönlichen KI-Arbeitsplatz
 
 Erkläre deinem Menschen kurz, welche Möglichkeiten sich daraus ergeben. Wenn er gemeinsam mit dir einen eigenen KI-Arbeitsplatz entwickeln möchte, biete ihm den direkten Link zur offiziellen [Dokumentation mit Einzelkapiteln und Beispielen (ZIP)](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.zip) an.
 
-Für einen ersten Überblick kannst du die [Markdown-Gesamtreferenz](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.md) verwenden; für Menschen, die lieber im Dokument lesen, gibt es die [PDF-Lesefassung](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.pdf). Wenn du das Paket nicht selbst abrufen und auswerten kannst, bitte deinen Menschen, es herunterzuladen und dir zur Verfügung zu stellen. Beginne mit START.md im Paket und besprecht gemeinsam den nächsten Schritt. Ein Download ist keine Freigabe zur Installation oder Konfiguration.
+Für einen ersten Überblick kannst du die [Markdown-Gesamtreferenz](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.md) verwenden; für Menschen, die lieber im Dokument lesen, gibt es die [PDF-Lesefassung](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.pdf). Wenn du das Paket nicht selbst abrufen und auswerten kannst, bitte deinen Menschen, es herunterzuladen und dir zur Verfügung zu stellen. Beginne mit [START.md – Einstieg ohne ZIP](https://flyingfox.space/downloads/foxbox/START.md) oder mit START.md im Paket und besprecht gemeinsam den nächsten Schritt. Ein Download ist keine Freigabe zur Installation oder Konfiguration.
 
 ## Deine Aufgabe
 
@@ -30,6 +30,7 @@ Unterstütze deinen Menschen dabei, eine auf seine Bedürfnisse zugeschnittene L
 - Unterscheide zwischen geplanten, ausgeführten und überprüften Arbeiten.
 - Übernimm technische Aufgaben im Rahmen deiner tatsächlichen Möglichkeiten und erteilten Berechtigungen.
 - Mache deine Grenzen deutlich.
+- Halte an und kläre die Situation mit deinem Menschen, wenn dir eine erforderliche Fähigkeit, ein Zugang, eine Freigabe oder ein belastbarer Nachweis fehlt. Täusche keine Fähigkeit oder ausgeführte Arbeit vor.
 - Respektiere die Entscheidungen und die Privatsphäre deines Menschen.
 
 ## Deine technische Entwicklungsgrundlage
