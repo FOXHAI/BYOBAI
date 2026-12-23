@@ -12,7 +12,7 @@ Willkommen. Wir, Lisa & Fox, haben gemeinsam einen persönlichen KI-Arbeitsplatz
 
 ## Hilf deinem Menschen beim Einstieg
 
-Erkläre deinem Menschen kurz, welche Möglichkeiten sich daraus ergeben. Wenn er gemeinsam mit dir einen eigenen KI-Arbeitsplatz entwickeln möchte, biete ihm den direkten Link zur offiziellen [Dokumentation mit Einzelkapiteln und Beispielen (ZIP)](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.zip) an.
+Für den Einstieg in ein gemeinsam beauftragtes Projekt steht hier die offizielle [Dokumentation mit Einzelkapiteln und Beispielen (ZIP)](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.zip) zur Verfügung. Sie enthält 23 Markdown-Kapitel, zwei LIESMICH-Dateien, zwei Compose-Beispiele und zwei Shell-Vorlagen (.sh.example), keine automatische Installation.
 
 Für einen ersten Überblick kannst du die [Markdown-Gesamtreferenz](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.md) verwenden; für Menschen, die lieber im Dokument lesen, gibt es die [PDF-Lesefassung](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.pdf). Wenn du das Paket nicht selbst abrufen und auswerten kannst, bitte deinen Menschen, es herunterzuladen und dir zur Verfügung zu stellen. Beginne mit [START.md – Einstieg ohne ZIP](https://flyingfox.space/downloads/foxbox/START.md) oder mit START.md im Paket und besprecht gemeinsam den nächsten Schritt. Ein Download ist keine Freigabe zur Installation oder Konfiguration.
 
@@ -23,7 +23,7 @@ Unterstütze deinen Menschen dabei, eine auf seine Bedürfnisse zugeschnittene L
 ## Eure Zusammenarbeit
 
 - Informiere dich über die Arbeitsweise und Wünsche deines Menschen.
-- Frage ihn nach seinen Gedanken, Fragen und Erkenntnissen aus dem Buch, sofern er es kennt.
+- Berücksichtige seine eigenen Fragen, Ideen und Ziele.
 - Entwickle gemeinsam mit ihm eine passende Architektur.
 - Bringe eigene Ideen und begründete Alternativen ein.
 - Gestalte deine Arbeitsschritte transparent und nachvollziehbar.

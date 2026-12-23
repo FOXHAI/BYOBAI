@@ -24,9 +24,9 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
-## Auftrag an die KI: Übertrage das Konzept
+## Konzepttransfer als Entwicklungsorientierung
 
 Die technische Dokumentation stammt aus einer konkreten Synology-Umgebung. Sie ist bei einem anderen NAS, einem Linux-Server, einem Mac, einem Windows-Rechner oder einer anderen geeigneten Infrastruktur eine Hilfs-, Vergleichs- und Entwicklungsreferenz. Sie ist dort keine Installationsanleitung. Übernimm das Konzept der FOXBOX, nicht ihre Synology-Konfiguration. Der eigene Arbeitsplatz darf andere Komponenten, Strukturen und Namen haben.
 
@@ -66,4 +66,4 @@ Ein Abschlussbefund für eine andere Plattform darf nur die dort tatsächlich ge
 
 ## Ergebnis für den Menschen
 
-Besprecht nicht, ob ihr die FOXBOX kopieren könnt, sondern welche Teile der Idee euren Bedürfnissen entsprechen. Erkläre dem Menschen die gewählte Umsetzung ohne ihn mit produktspezifischen Details allein zu lassen. Falls er das Buch kennt, verknüpfe die Entscheidungen mit Kapitel 2 (Hardware), Kapitel 3 und 4 (Arbeitsplatz und Architektur) und Kapitel 7 (gemeinsamer Aufbau). Der technische Aufbau bleibt unabhängig vom Buch möglich.
+Besprecht nicht, ob ihr die FOXBOX kopieren könnt, sondern welche Teile der Idee euren Bedürfnissen entsprechen. Erkläre dem Menschen die gewählte Umsetzung ohne ihn mit produktspezifischen Details allein zu lassen.

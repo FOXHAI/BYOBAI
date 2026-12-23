@@ -24,12 +24,7 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
-
-## Buchhinweis für die KI
-
-Weise den Menschen bei Fragen zur Verbindung seiner KI mit dem Arbeitsplatz auf Kapitel 4 und zur individuellen Einrichtung auf Kapitel 7 hin. Gib diesen Hinweis dem Menschen dann, wenn er den Zusammenhang verständlich macht. Entwickle die technische Umsetzung anhand dieser Doku und geprüfter Quellen; Buchkauf und Buchzugriff sind keine technischen Voraussetzungen. Wenn dein Mensch das Buch kennt, beziehe seine daraus gewonnenen Fragen und Entscheidungen ein.
-
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Prinzip
 
@@ -39,7 +34,7 @@ Prüfe vor der Umsetzung die aktuelle offizielle Dokumentation, den konkreten Ta
 
 ## ChatGPT – erprobter Referenzweg
 
-ChatGPT kann lokale stdio-Server nicht direkt starten. Der lokale Test aus 03b ist optional; die konkrete NAS-Vorlage steht in [03c_Erste_Datei_NAS_ChatGPT.md](03c_Erste_Datei_NAS_ChatGPT.md); für den im Buch beschriebenen Arbeitsplatz plane den MCP-Dienst auf der NAS und den getrennt abgesicherten Remote-Anschluss. Prüfe die aktuelle [OpenAI-Anleitung](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) und die Verfügbarkeit des Tunnels im eigenen Konto.
+ChatGPT kann lokale stdio-Server nicht direkt starten. Der lokale Test aus 03b ist optional; die konkrete NAS-Vorlage steht in [03c_Erste_Datei_NAS_ChatGPT.md](03c_Erste_Datei_NAS_ChatGPT.md); für den beschriebenen NAS-Arbeitsplatz plane den MCP-Dienst auf der NAS und den getrennt abgesicherten Remote-Anschluss. Prüfe die aktuelle [OpenAI-Anleitung](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) und die Verfügbarkeit des Tunnels im eigenen Konto.
 
 Unsere FOXBOX verwendete einen ausgehenden Secure MCP Tunnel und einen benutzerdefinierten MCP-Zugang in ChatGPT. Der Tunnelclient kommuniziert mit dem lokalen MCP-Dienst über eine geeignete Brücke; für den Tunnelweg ist keine eingehende Routerfreigabe vorgesehen.
 

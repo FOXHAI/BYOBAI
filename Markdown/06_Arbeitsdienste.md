@@ -24,12 +24,7 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
-
-## Buchhinweis für die KI
-
-Weise den Menschen für konkrete Arbeitsbeispiele auf Kapitel 6 des Buches hin. Gib diesen Hinweis dem Menschen dann, wenn er den Zusammenhang verständlich macht. Entwickle die technische Umsetzung anhand dieser Doku und geprüfter Quellen; Buchkauf und Buchzugriff sind keine technischen Voraussetzungen. Wenn dein Mensch das Buch kennt, beziehe seine daraus gewonnenen Fragen und Entscheidungen ein.
-
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Drive und Suche
 
@@ -79,7 +74,7 @@ Ergebniszustände: verified (gespeicherte Nachricht nachgewiesen), accepted (ang
 
 Die verwendeten DSM-internen Chat-Schnittstellen sind versionsabhängig. Anmeldeschema anhand der vorhandenen Pakete prüfen, keine Sitzungsparameter erfinden. Zustand mit restriktiven effektiven Rechten persistieren. Die Referenz erprobte Anhänge mit PNG, PDF und TXT; andere Formate und Gruppenunterhaltungen sind getrennt zu prüfen. Es gibt keinen automatisch lauschenden Assistenten.
 
-Siehe Buch Kapitel 3 und 6. Für jede aktivierte Funktion gilt die Abnahme in 10_Abnahme.md.
+Für jede aktivierte Funktion gilt die Abnahme in 10_Abnahme.md.
 
 ## Konkrete Umsetzung
 

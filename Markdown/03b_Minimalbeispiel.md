@@ -24,7 +24,7 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Ziel und Abgrenzung
 
@@ -32,7 +32,7 @@ Dieses Beispiel nutzt das öffentliche Upstream-Projekt vocweb/synology-mcp-serv
 
 ### Voraussetzungen
 
-Phase 0 aus Kapitel 00 und die Drive-Grundinstallation aus Kapitel 03 sind abgeschlossen. Ein geeigneter Rechner mit Docker und Compose kann die NAS über das private Netz und einen gültigen TLS-Hostnamen erreichen. Dieser optionale Zwischentest betreibt den MCP-Prozess auf dem Entwicklungsrechner, der auf die Synology zugreift; auf der NAS laufen zunächst nur die DSM-Fachdienste. Er ist nicht der dauerhafte NAS-Arbeitsplatz aus dem Buch.
+Phase 0 aus Kapitel 00 und die Drive-Grundinstallation aus Kapitel 03 sind abgeschlossen. Ein geeigneter Rechner mit Docker und Compose kann die NAS über das private Netz und einen gültigen TLS-Hostnamen erreichen. Dieser optionale Zwischentest betreibt den MCP-Prozess auf dem Entwicklungsrechner, der auf die Synology zugreift; auf der NAS laufen zunächst nur die DSM-Fachdienste. Er ist nicht der dauerhafte NAS-Arbeitsplatz.
 
 ### Wähle den Anschlussweg nach KI-Client
 

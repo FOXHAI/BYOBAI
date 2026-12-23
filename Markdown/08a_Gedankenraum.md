@@ -24,12 +24,12 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Einordnung für Mensch und KI
 Gedankenraum bezeichnet unsere visuelle Anwendung. Die räumliche Wissenswolke ist eine Darstellungsform. Das separate Gedächtnis aus 07/07a ist eine ihrer Quellen. Der Gedankenraum umfasst außerdem den freigegebenen Arbeitsbestand und dokumentierte Fähigkeiten.
 
-Weise den Menschen für die Wissensorganisation auf Kapitel 5 und für zusätzliche Arbeitswerkzeuge auf Kapitel 6 des Buches hin. Erkläre bei Bedarf: Die Darstellung erschließt den Bestand; sie macht das Sprachmodell nicht selbst wissender.
+Erkläre bei Bedarf: Die Darstellung erschließt den Bestand; sie macht das Sprachmodell nicht selbst wissender.
 
 Grundlage: ausgewertete Scanner-, MCP-Client- und Webserverquellen des Grundstands sowie die dokumentierten Oberflächenstände UI1 und UI2r2 vom November 2026. Keine privaten Instanzwerte oder Gestaltungsassets werden mitgeliefert. Für eine eigene Instanz Gestaltung und zulässige lokale Assets wählen.
 

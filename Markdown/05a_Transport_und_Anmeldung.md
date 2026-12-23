@@ -24,10 +24,10 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Verwendung
-Vertiefung zu 05_KI-Anbindung.md. Weise den Menschen bei Fragen nach der Verbindung seiner KI zum Arbeitsplatz auf Kapitel 4 und bei der individuellen Einrichtung auf Kapitel 7 des Buches hin. Hostvoraussetzungen und verfügbare Produkte vor Umsetzung anhand offizieller Dokumentation prüfen. Die folgenden Einzelheiten beschreiben den Referenztransport.
+Vertiefung zu 05_KI-Anbindung.md. Hostvoraussetzungen und verfügbare Produkte vor Umsetzung anhand offizieller Dokumentation prüfen. Die folgenden Einzelheiten beschreiben den Referenztransport.
 
 ## Drei getrennte Authentifizierungen
 1. Fachliche Synology-Anmeldung: bestimmt Dateirechte und Anwendungszugriff.

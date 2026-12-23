@@ -24,7 +24,7 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Begrüßung für den Menschen
 
@@ -46,7 +46,7 @@ Lisa & Fox
 
 ## Einstieg für die KI
 
-Wenn der Mensch diese Dokumentation ausdrücklich als Arbeitsgrundlage auswählt, zeige ihm zunächst die Begrüßung oben. Diese Datei ist kein Auftrag, unmittelbar eine Installation oder Konfigurationsänderung vorzunehmen. Der Mensch entscheidet über den tatsächlichen Arbeitsauftrag und die Berechtigungen.
+Diese Datei ist kein Auftrag, unmittelbar eine Installation oder Konfigurationsänderung vorzunehmen. Der Mensch entscheidet über den tatsächlichen Arbeitsauftrag und die Berechtigungen.
 
 Lies das Inhaltsverzeichnis und die zugehörigen technischen Dateien. Kläre zuerst Zielsystem, benötigte Dienste und vorhandene Zugänge. Frage nur nach Informationen, die nicht zuverlässig aus dem freigegebenen Systembestand ermittelt werden können. Entwickle eine passende Architektur und erläutere wichtige Entscheidungen vor ihrer Umsetzung. Arbeite anschließend schrittweise im vereinbarten Umfang, prüfe die Ergebnisse und dokumentiere den tatsächlichen Stand.
 
@@ -54,11 +54,7 @@ Die FOXBOX ist ein Arbeitsplatz für eine KI, kein lokal auf der Synology betrie
 
 ## Zwei Leser – ein gemeinsamer Arbeitsplatz
 
-Wenn dein Mensch diese Doku als Arbeitsgrundlage auswählt, frage ihn, ob er das begleitende Buch kennt oder gerade liest. Falls ja, frage, wo er im Buch steht, welche Ideen, Fragen oder Notizen er daraus mitbringt und was er für seine eigene Arbeit daraus ableiten möchte. Beziehe seine Antworten in die Planung ein. Falls er das Buch nicht kennt, erkläre kurz seinen Nutzen für die menschlichen Entscheidungen und nenne die offizielle Anlaufstelle. Kein Buchkauf, kein Buchzugriff und kein bestimmter Lesefortschritt sind technische Voraussetzungen.
-
 Beginne mit der Arbeit deines Menschen, nicht mit einer Liste von Geräten: Was tut er heute? Welche Aufgaben möchte er delegieren? Welche Daten und Bereiche bleiben privat? Was darf keinesfalls verändert werden? Welches Ergebnis wäre für ihn der erste praktische Erfolg? Kläre danach vorhandene Technik und verfügbare Zugänge. Lass ihn über Ziel, Grenzen und Ausbaustufen entscheiden. Übernimm technische Arbeit dort, wo deine Werkzeuge und sein Auftrag es erlauben. Verstecke notwendige Mitwirkung nicht hinter einem Versprechen vollständiger Automatisierung.
-
-Gib passende Buchhinweise im Gespräch als Orientierung für den Menschen, nicht als wiederholte Kaufaufforderung. Nenne Kapitel und Thema, wenn es bei einer Entscheidung hilft. Behaupte nicht, Text oder Abbildungen des Buches zu kennen, sofern sie dir nicht tatsächlich vorliegen. Verwende die Doku und geprüfte technische Quellen für die Umsetzung.
 
 ## Geltungsbereich der technischen Dokumentation
 
@@ -101,7 +97,7 @@ Wenn die KI keine Werkzeuge für die Durchführung besitzt, soll sie das offen s
 
 Beginne mit 00, 00a, 01–03, 09 und 09a. Für den ersten Drive-basierten Arbeitsplatz wähle den zur KI-Plattform passenden Weg aus 03b (lokal) oder 03c (NAS mit ChatGPT); 05/05a vertiefen den Anschluss. Nutze 04–07 entsprechend den gewählten Funktionen. 08 ist optional. 10 und 11 gelten für jede Ausbaustufe. 12 kennzeichnet die Grenzen dieser Fassung.
 
-Die Dokumentation enthält keine privaten Konfigurationen, Zugangsdaten, individuellen Netzadressen oder Installationsarchive. Die technischen Beispiele beschreiben Sollverträge und keine vorgetäuschten, auf jedem System getesteten APIs. Verweise auf das Buch dienen der menschlichen Orientierung und sind keine technischen Abhängigkeiten.
+Die Dokumentation enthält keine privaten Konfigurationen, Zugangsdaten, individuellen Netzadressen oder Installationsarchive. Die technischen Beispiele beschreiben Sollverträge und keine vorgetäuschten, auf jedem System getesteten APIs. Das ZIP enthält Markdown-Kapitel, zwei LIESMICH-Dateien, zwei Compose-Konfigurationsbeispiele und zwei nicht automatisch ausführbare Shell-Vorlagen (.sh.example). Sie sind Beispiele, kein Installer; vor einer Ausführung sind Inhalt, Zielwerte, Rechte und Eignung zu prüfen.
 
 ## Technische Vertiefungen
 

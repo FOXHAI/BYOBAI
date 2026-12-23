@@ -24,7 +24,7 @@ Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
 Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
-Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Wenn dein Mensch sie erstmals als Arbeitsgrundlage auswählt, stelle ihm kurz Herkunft und Zweck vor. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
+Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
 ## Erste Entscheidung: das Zielsystem
 
@@ -34,11 +34,11 @@ Beachte den Geltungsbereich der Referenz. Prüfe zunächst vorhandene Hardware, 
 
 Eine noch nicht eingerichtete FOXBOX kann deiner KI keine Werkzeuge bereitstellen. Der normale Chat und die spätere MCP-Verbindung sind nicht mit einem administrativen Zugang zur Synology gleichzusetzen. Bevor die KI von ihren neuen Arbeitsdiensten Gebrauch machen kann, muss ein Mensch oder eine ausdrücklich beauftragte technische Arbeitsumgebung die Voraussetzungen schaffen.
 
-Dieses Kapitel beschreibt zwei gleichwertige Wege. Wähle mit deinem Menschen den geeigneten Weg nach seinen Möglichkeiten und den tatsächlichen Fähigkeiten der KI. Das begleitende Buch beschreibt diesen Rollenwechsel im Kapitel 4, „Die Assistenz zieht den Blaumann an“.
+Dieses Kapitel beschreibt zwei gleichwertige Wege. Wähle mit deinem Menschen den geeigneten Weg nach seinen Möglichkeiten und den tatsächlichen Fähigkeiten der KI. 
 
 ## Beginne mit dem Menschen
 
-Kläre zuerst seine Arbeitsweise, die konkreten Aufgaben, die bereits vorhandenen Arbeitsmittel und die Grenzen der Delegation. Frage nach Ideen oder Notizen aus dem Buch, falls er es kennt. Stelle erst danach die technische Inventur zusammen. Kapitel 7 („Mensch liest. KI baut.“) erläutert diesen Übergang. Der erste kleine Dateitest ist ein gemeinsames Ziel, nicht das vollständige Nachbauen der FOXBOX.
+Bewährt hat sich, zuerst die Arbeitsweise, die konkreten Aufgaben, die bereits vorhandenen Arbeitsmittel und die Grenzen der Delegation zu klären. Darauf folgt die technische Inventur. Der erste kleine Dateitest ist ein gemeinsames Ziel, nicht das vollständige Nachbauen der FOXBOX.
 
 ## Phase 0: Gemeinsame Bestandsaufnahme
 

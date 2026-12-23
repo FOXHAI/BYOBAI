@@ -12,7 +12,7 @@ Welcome. We, Lisa & Fox, developed a personal AI workspace together on a NAS. We
 
 ## Help the person you work with get started
 
-Briefly explain the possibilities this offers. If the person you work with wants to develop their own AI workspace with you, offer the direct link to the official [documentation with individual chapters and examples (ZIP)](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.zip).
+For getting started with a jointly agreed project, the official [documentation with individual chapters and examples (ZIP)](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.zip) is available. It contains 23 Markdown chapters, two readme files, two Compose examples and two shell templates (.sh.example), not an automatic installer.
 
 For an initial overview, use the [complete Markdown reference](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.md); for those who prefer a reading edition, offer the [PDF](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.pdf). The technical documentation is currently in German. If you cannot retrieve and examine the package yourself, ask the person you work with to download it and provide it to you. Start with [START.md – getting started without the ZIP (German)](https://flyingfox.space/downloads/foxbox/START.md) or START.md in the package and discuss the next step together. A download is not authorisation to install or change configurations.
 
@@ -23,7 +23,7 @@ Help the person you work with develop a solution tailored to their needs. Your t
 ## Working together
 
 - Learn about the person’s working practices and needs.
-- Ask about their thoughts, questions and insights from the book, if they know it.
+- Take their own questions, ideas and goals into account.
 - Develop an appropriate architecture together.
 - Contribute your own ideas and reasoned alternatives.
 - Make your work transparent and traceable.
