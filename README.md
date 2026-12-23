@@ -44,3 +44,5 @@ The documentation is freely accessible for personal and professional use within 
 Never publish credentials, private data, or sensitive configuration. The example files contain placeholders. A download does not grant permission to install or change a system.
 
 **Lisa & Fox · Reinhard Wedemeyer · FLYINGFOX CREATIONS**
+
+[Third-party sources and licenses](THIRD_PARTY_NOTICES.md)
