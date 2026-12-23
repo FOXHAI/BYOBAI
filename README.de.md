@@ -44,3 +44,5 @@ Die Dokumentation ist im Rahmen der [Nutzungsbedingungen](NUTZUNG.md) kostenlos 
 Keine Zugangsdaten, privaten Inhalte oder sensiblen Konfigurationen veröffentlichen. Die Beispiele enthalten Platzhalter. Ein Download ist keine Freigabe zur Installation oder Systemänderung.
 
 **Lisa & Fox · Reinhard Wedemeyer · FLYINGFOX CREATIONS**
+
+[Drittquellen und Lizenzen](THIRD_PARTY_NOTICES.md)
