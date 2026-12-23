@@ -1,0 +1,10 @@
+# Local secrets / lokale Geheimnisse
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store

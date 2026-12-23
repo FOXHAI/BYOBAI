@@ -1,0 +1,4 @@
+'<TUNNEL_CLIENT_BINARY>' run \
+  --control-plane.tunnel-id='<OWN_TEST_TUNNEL_ID>' \
+  --control-plane.api-key='file:<PRIVATE_RUNTIME_KEY_FILE>' \
+  --mcp.command='<ABSOLUTE_PATH_TO_BRIDGE_SCRIPT>'

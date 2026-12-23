@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+umask 077
+API_ACCESS_TOKEN="$(cat '<PRIVATE_MCP_TOKEN_FILE>')"
+test -n "$API_ACCESS_TOKEN"
+export API_ACCESS_TOKEN
+exec '<VENV_BIN_MCP_PROXY>' --transport sse \
+  'http://127.0.0.1:<MCP_LOCAL_PORT>/sse'

@@ -1,0 +1,3 @@
+# Stufe 1 – NAS und ChatGPT
+
+Lies 00, 03, 03b, 03c und 05/05a. Diese abgeleitete Vorlage ist quellengeprüft, nicht auf einer zweiten NAS installiert. Kopiere .env.example zu .env und .env.local.example zu .env.local. Ersetze sämtliche Platzhalter lokal, richte individuelle Rechte und getrennte private Schlüssel ein und prüfe die in 03c beschriebenen Voraussetzungen. Die Shell-Dateien sind Beispiele, keine ungeprüft ausführbaren Installer. Kein Docker-Socket im Tunnelprozess, keine öffentliche Portfreigabe. Vor dem Anschluss serverseitige Werkzeug-Positivliste und gesperrte Direktaufrufe gemäß 03c/09a prüfen. Die Compose-Vorlage implementiert keinen Filter. Ohne unabhängig verifizierte menschliche Schreibfreigabe nur lesen.

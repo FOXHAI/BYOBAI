@@ -1,0 +1,26 @@
+services:
+  drive:
+    build:
+      context: ./upstream
+      dockerfile: files/dockers/Dockerfile
+    env_file:
+      - .env.local
+    environment:
+      SYNO_ENABLE_DRIVE: "true"
+      SYNO_ENABLE_SPREADSHEET: "false"
+      SYNO_ENABLE_MAILPLUS: "false"
+      SYNO_ENABLE_CALENDAR: "false"
+      SYNO_HTTPS: "true"
+      SYNO_IGNORE_CERT: "false"
+      MCP_TRANSPORT: stdio
+      LOG_LEVEL: warn
+    stdin_open: true
+    tty: false
+    restart: "no"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
