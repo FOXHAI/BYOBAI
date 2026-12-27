@@ -18,18 +18,18 @@ The goal is not to clone our NAS or install an AI model on it. It is to develop 
 - [Individual chapters](Markdown/)
 - [Example configurations](Beispiele/)
 
-The reference is currently **version 1.6.1, dated 23 December 2026**. The English technical documentation will follow; this introduction and the separate working guidance are already available in English.
+The reference is currently **version 1.6.2, dated 27 December 2026**. The English technical documentation will follow; this introduction and the separate working guidance are already available in English.
 
 The complete reference describes a Synology DSM environment. The concepts can inform other platforms, but the configurations are not universally transferable. AI clients need compatible interfaces and permissions; cloud providers may process retrieved data. An independent installation on a second NAS has not yet been validated. This is a development reference, not a complete installer or a released standalone BYOBAI application.
 
 ## Downloads and sources
 
-The official entry point and downloads remain on [flyingfox.space/foxbox](https://flyingfox.space/en/foxbox/).
+The updated Markdown reference (1.6.2) and its chapters are available here. The website downloads are updated separately and may still contain version 1.6.1. The official entry point and downloads remain on [flyingfox.space/foxbox](https://flyingfox.space/en/foxbox/).
 
 - [Markdown reference](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.md)
 - [ZIP with chapters and examples](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.zip)
 - [PDF reading edition](https://flyingfox.space/downloads/foxbox/FOXBOX_Dokumentation.pdf)
-- [Version history](CHANGELOG.md) · [Source checksums](SHA256SUMS.txt)
+- [Version history](CHANGELOG.md) · [Markdown source checksums](SHA256SUMS.txt)
 
 ## One book. Two readers.
 

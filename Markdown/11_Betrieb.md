@@ -7,8 +7,8 @@ authors:
   - "Reinhard Wedemeyer"
 publisher: "FLYINGFOX CREATIONS"
 website: "https://flyingfox.space"
-version: "1.6.1"
-date: "2026-12-23"
+version: "1.6.2"
+date: "2026-12-27"
 language: "de"
 document_type: "technical_reference"
 reference_platform: "Synology DSM"
@@ -22,7 +22,7 @@ status: "released"
 FOXBOX · Dein eigener KI-Arbeitsplatz
 Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
-Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
+Version 1.6.2 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
 Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
@@ -52,7 +52,7 @@ Keine Rechtepauschalisierung, keine Abschaltung der TLS-Prüfung und keine Daten
 
 Vor einem Update Abhängigkeiten und Versionsverträglichkeit feststellen. Vorhandene funktionierende Quelle und Konfiguration schützen. Änderung isoliert planen, freigeben, testen und protokollieren. Werkzeugschema im Host nur nach geprüftem Serverstand aktualisieren. Bei unklarem Ausgang keine automatischen Wiederholungen. Rückweg muss die Daten- und Schemaänderungen berücksichtigen; eine alte Version kann bei geänderter Fachlogik inkompatibel sein.
 
-Bei neuen, entfernten oder geänderten Werkzeugen das Verfahren aus [05_KI-Anbindung.md](05_KI-Anbindung.md) anwenden: aktive Serverversion, Server-Werkzeugliste, Host-Anzeige und der KI tatsächlich verfügbare Werkzeuge vergleichen. Danach die gewählten Funktionen und Sicherheitsgrenzen erneut prüfen. Keine Neuinstallation allein auf Verdacht. Reine Sitzungs- oder Rücklesekorrekturen ohne Schemaänderung erfordern keine erneute Host-Werkzeugregistrierung. Bei SFTP-Rücklesefehlern die eng begrenzte Ausnahme in 08 beachten, niemals einen unklaren Upload automatisch wiederholen.
+Bei neuen, entfernten oder geänderten Werkzeugen das Verfahren aus [05_KI-Anbindung.md](05_KI-Anbindung.md) anwenden: aktive Serverversion, Server-Werkzeugliste, Host-Anzeige und der KI tatsächlich verfügbare Werkzeuge vergleichen. Danach die gewählten Funktionen und Sicherheitsgrenzen erneut prüfen. Keine Neuinstallation allein auf Verdacht. Reine Sitzungs- oder Rücklesekorrekturen ohne Schemaänderung erfordern keine erneute Host-Werkzeugregistrierung. Bei SFTP-Rücklesefehlern die eng begrenzte Ausnahme in 08 beachten, niemals einen unklaren Upload automatisch wiederholen. Nach Änderungen des SFTP-Freigabeschemas die neuen Werkzeuge im Host abgleichen; Profil- und Pfadgrenzen, Ablauf, Widerruf und getrennte Löschfreigabe im Zielsystem prüfen.
 
 ## Sicherung
 

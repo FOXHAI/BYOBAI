@@ -7,8 +7,8 @@ authors:
   - "Reinhard Wedemeyer"
 publisher: "FLYINGFOX CREATIONS"
 website: "https://flyingfox.space"
-version: "1.6.1"
-date: "2026-12-23"
+version: "1.6.2"
+date: "2026-12-27"
 language: "de"
 document_type: "technical_reference"
 reference_platform: "Synology DSM"
@@ -22,7 +22,7 @@ status: "released"
 FOXBOX · Dein eigener KI-Arbeitsplatz
 Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
-Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
+Version 1.6.2 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
 Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
@@ -70,7 +70,7 @@ Entwickle die beschriebenen Adapter und Dienste anhand dieser Referenz und geeig
 
 Die Referenz ist kein universeller Installer. Ein vollständiger Neuaufbau auf einer zweiten Synology wurde nicht praktisch nachgewiesen. Die Zielabnahme erfolgt auf dem individuell eingerichteten System.
 
-## Revisionen 1.1 bis 1.6.1
+## Revisionen 1.1 bis 1.6.2
 
 - 1.1: Autorenmetadaten, eigenständiger KI-Einstieg, erster Datei-Meilenstein, Prompt-Injection-Schutzanforderungen und Negativtests.
 - 1.2: Phase 0, Ausbaustufen, Upstream-Compose-Minimalbeispiel 03b und präzisierte Buchverweise.
@@ -79,8 +79,9 @@ Die Referenz ist kein universeller Installer. Ein vollständiger Neuaufbau auf e
 - 1.5: Plattformtransfer 00a, Rollen von Mensch und KI, minimale serverseitige Werkzeug- und Freigabegrenze.
 - 1.6: getrennte MCP-SSE-Sitzungen, begrenzte SFTP-Rückleseprüfung und Abgleich der Host-Werkzeugliste nach Schemaänderungen.
 - 1.6.1 (23.12.2026): redaktionell überarbeiteter Veröffentlichungsstand, präzisierte Quellen- und Nachweisgrenzen, ergänzter Live-Befund zum SFTP-Fehler 1807, zweisprachige Nutzungsinformation, Präzisierung der 2FA-Regel und der Identitätsgrenzen bei mehreren KI-Clients, transparente Einordnung des Buches ohne Werbeauftrag und klare Kennzeichnung der Beispielskripte. Keine neue Implementierung oder universelle Installationsabnahme.
+- 1.6.2 (27.12.2026): SFTP-Freigabe an Profil, Pfad, Modus, Verbindung und Zeit gebunden; das frühere Schreibplanverfahren entfällt. Unabhängige Rückleseprüfung, Backups, Journal, getrennte Löschfreigabe und Sperre bei unklarem Zustand bleiben. Dokumentierte automatisierte Referenzprüfung und offene Live-Abnahme ergänzt.
 
-Die Referenzbefunde vom 21.12.2026 wurden mit den internen Update- und Abnahmeprotokollen der eigenen FOXBOX abgeglichen. Die Zahlen in Kapitel 10 bezeichnen dokumentierte automatisierte Prüfungen einschließlich simulierter DSM-Anmeldung, nicht unabhängige Installationen oder Herstellerzertifizierungen. Der ergänzende Live-Befund vom 23.12.2026 ist ein beobachteter Einzeltest mit protokolliertem Planstatus und Rückleseprüfung. Rohprotokolle mit internen Betriebsinformationen werden nicht mitgeliefert; externe Leser können die beschriebenen Nachweise deshalb nicht unabhängig anhand der Rohdaten reproduzieren.
+Die Referenzbefunde vom 21.12.2026 wurden mit den internen Update- und Abnahmeprotokollen der eigenen FOXBOX abgeglichen. Die Zahlen in Kapitel 10 bezeichnen dokumentierte automatisierte Prüfungen einschließlich simulierter DSM-Anmeldung, nicht unabhängige Installationen oder Herstellerzertifizierungen. Der ergänzende Live-Befund vom 23.12.2026 ist ein beobachteter Einzeltest mit protokolliertem Planstatus und Rückleseprüfung. Der Stand vom 27.12.2026 basiert auf den dokumentierten NAS-Regressionen und der Aktivierung des neuen SFTP-Adapters, nicht auf einer abgeschlossenen separaten Live-Abnahme. Rohprotokolle mit internen Betriebsinformationen werden nicht mitgeliefert; externe Leser können die beschriebenen Nachweise deshalb nicht unabhängig anhand der Rohdaten reproduzieren.
 
 Öffentliche Hersteller- und Upstream-Quellen sind Ausgangspunkte, keine garantierten Kompatibilitätszusagen. Die historischen Quellenprüfungen in 03b und 03c nennen den damaligen Stand und den Prüftag; ein damals geprüfter vollständiger Commit-Hash ist hier nicht dokumentiert. Die verlinkten Entwicklungszweige können sich ändern. Vor dem eigenen Aufbau den tatsächlich verwendeten Commit, Abhängigkeiten, Lizenz und Prüfergebnisse festhalten.
 

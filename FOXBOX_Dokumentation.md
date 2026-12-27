@@ -7,8 +7,8 @@ authors:
   - "Reinhard Wedemeyer"
 publisher: "FLYINGFOX CREATIONS"
 website: "https://flyingfox.space"
-version: "1.6.1"
-date: "2026-12-23"
+version: "1.6.2"
+date: "2026-12-27"
 language: "de"
 document_type: "technical_reference"
 reference_platform: "Synology DSM"
@@ -22,7 +22,7 @@ status: "released"
 FOXBOX · Dein eigener KI-Arbeitsplatz
 Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
-Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
+Version 1.6.2 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
 Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität.
 
@@ -1322,15 +1322,19 @@ Die Referenz trennt lokale Inhalte, Build und externe Veröffentlichung. Astro a
 
 SFTP-Zugänge werden durch den Nutzer im vorgesehenen Dienstkonto eingerichtet. Ermittle die tatsächlich gespeicherten Verbindungsreferenzen und prüfe Hostidentität, Zielverzeichnis und Rechte. Keine Passwörter oder private Schlüssel in der öffentlichen Dokumentation hinterlegen. Lesender Zugriff kann unabhängig von Veröffentlichung angeboten werden.
 
-### Kontrollierter Schreibvertrag
+### Profil-, pfad- und zeitgebundener SFTP-Zugriff
 
-- Vorschau: konkrete Liste von Operationen, Ziel, Umfang, Hashes und vorhandene Originale. Vor Überschreiben/Löschen geschützte Sicherung der Zielbytes; neue Uploadbytes ebenfalls eindeutig festhalten.
-- Erste Freigabe: Nutzer bestätigt den gezeigten Plan, nicht eine allgemeine Veröffentlichungsabsicht.
-- Zweite Freigabe: vor Ausführung konkreten Ziel- und Operationsumfang erneut bestätigen. Upload/Ordneranlage und Löschungen in getrennten Plänen behandeln.
-- Ausführung: Plan zeitlich begrenzen, unveränderlichen Planhash prüfen, Zielbestand unmittelbar vor Schreiben vergleichen. Pro Operation Ergebnis und Versuch protokollieren, Upload unabhängig rücklesen. Bei Konflikt oder Fehler stoppen.
-- Unklarer Ausgang: dauerhaften Planstatus und tatsächlichen Remote-Bestand lesen; keine automatische Wiederholung. SFTP bietet nicht automatisch atomaren Vergleich-und-Schreiben oder atomaren Websitewechsel.
+Seit dem 27.12.2026 verwendet der erweiterte Synology-Referenzadapter anstelle des bisherigen zweistufigen Schreibplanverfahrens eine ausdrücklich erteilte, begrenzte Zugriffsfreigabe. Die Profile werden von DSM File Station verwaltet. Normale Drive-Arbeit bleibt davon getrennt: Sie durchsucht keine externen SFTP-Profile und greift nicht automatisch auf externe Webseiten zu.
 
-Sicherungen je Website logisch trennen, ungeklärte Vorgänge erhalten und Aufbewahrung bewusst gestalten. Wiederherstellung als neuen freigegebenen Upload behandeln. Keine rekursive Remote-Löschung als Komfortfunktion. In der Referenz wurden Upload und Löschen einer Testdatei mit Byte-/Hashprüfung nachgewiesen, aber kein vollständiger allgemeiner Veröffentlichungs- und Rollback-Prozess auf beliebigen Hosts.
+1. Zugriff anfragen (`sftp_request_access`): gespeichertes Profil, konkreten Zielpfad bzw. Teilbaum und Modus (Lesen oder Schreiben) benennen. Dabei nur Profilmetadaten, keine Remote-Dateien lesen. Die Freigabeaufforderung gilt in der Referenz fünf Minuten.
+2. Menschliche Zustimmung einholen: Der Nutzer bestätigt den konkreten Umfang ausdrücklich. Erst dann erteilt `sftp_grant_access` die an diese MCP-Verbindung gebundene Freigabe. Schreibzugriff umfasst Lesen, nicht Löschen. Die Freigabe endet spätestens 30 Minuten nach Erteilung, ohne gleitende Verlängerung; ein neuer Antrag ersetzt den bisherigen Zugriff.
+3. Bewusste Dateioperation: Für Uploads nur ausdrücklich ausgewählte Drive-Originale und konkrete Zielpfade verwenden. Ordneranlagen innerhalb des freigegebenen Bereichs sind möglich. Vor Änderungen bestehende Zielbytes geschützt sichern, Quelle und Ergebnis mit unabhängiger SHA-256-Rückleseprüfung vergleichen und jede Operation in einem dauerhaften Journal festhalten. Keine automatische Wiederholung eines Schreibversuchs. In der Referenz gilt je Auftrag ein Limit von 100 Operationen, maximal 10 MiB pro Datei und 50 MiB einschließlich Sicherungen.
+4. Zugriff schließen (`sftp_close_access`): nach kontrolliertem Abschluss sofort widerrufen. Neue Aufträge nach Ablauf oder Schließung abweisen; bereits gestartete Aufträge können innerhalb ihres eigenen Zeitlimits kontrolliert auslaufen. Für eine neue Sitzung erneut ausdrücklich bestätigen lassen. Verbindungsverlust oder Neustart beendet die Freigabe.
+5. Löschen erfordert eine eigene einmalige Freigabe für genau einen Pfad; keine rekursive Löschung. Bei unklarem Schreibzustand den Vorgang anhand Journal und tatsächlichem Bestand klären und die Prüfsperre erhalten. Nur bei bekanntem, verifiziertem Teilstand gezielt neu anfragen; niemals blind wiederholen.
+
+Damit entfällt der zusätzliche Schreibplan, nicht die Kontrolle über eine Veröffentlichung. Technische Pfadgrenzen, Hostidentität, minimale Dienstkontorechte, unabhängige Rückleseprüfung, geschützte Backups und Vorgangsjournal bleiben erforderlich. Die Referenz prüft die Freigabe und ihre Verbindungsbindung; menschliche Texteingabe wird dabei nicht kryptografisch attestiert. Lexikalische Pfadgrenzen ersetzen keine serverseitige Isolation gegen Symlinks. Ein atomarer Websitewechsel oder eine SFTP-Vergleich-und-Schreib-Garantie wird nicht zugesagt; parallele fremde Schreibzugriffe vermeiden.
+
+Sicherungen je Website logisch trennen, ungeklärte Vorgänge erhalten und Aufbewahrung bewusst gestalten. Wiederherstellung als neuen freigegebenen Upload behandeln. Die Referenz beschreibt einen optionalen, eigens entwickelten Adapter, keine Standardfunktion des öffentlichen Minimalbeispiels und keinen universell getesteten Installations- oder Veröffentlichungsprozess. Die Nachweisgrenzen stehen in Kapitel 10.
 
 ### Rückleseprüfung bei unklarem Upload
 
@@ -1338,7 +1342,7 @@ Im erweiterten Synology-SFTP-Referenzadapter wurde für den strukturierten DSM-A
 
 Tritt beim Rücklesen nach einem Upload ein technischer Lesefehler auf und ist die genehmigte Sitzung noch gültig, erlaubt die Referenz maximal einen zusätzlichen Leseversuch nach 750 ms. Protokolliere diesen im Rücklese-Journal (readback_retries). Das ist ausdrücklich keine Wiederholung des Uploads. Bei unzulässigem Pfad, falschem Dateityp, Größen- oder Hashabweichung, abgelaufener Sitzung oder erneutem Lesefehler nicht weiterarbeiten: Ausgang als unklar festhalten, betroffenes Profil sperren und menschliche Klärung verlangen. Keine weiteren automatischen Schreibversuche.
 
-Die bestehenden Freigaben, Vorbedingungen, Sicherungen und Nachweise gelten unverändert. Implementiere die enge Ausnahme nur, wenn der konkrete Fehlervertrag des Zielsystems belegt ist. Die praktische Referenzprüfung des 1807-Falls und die noch offenen Prüfungen des aktuellen zusammengeführten Stands sind in [10_Abnahme.md](#10_abnahme) eingeordnet.
+Die profil-, pfad- und zeitgebundene Zugriffsfreigabe sowie Sicherungen und Nachweise bleiben Voraussetzung. Implementiere die enge Ausnahme nur, wenn der konkrete Fehlervertrag des Zielsystems belegt ist. Die historische Referenzprüfung des 1807-Falls und die neueren Prüfungen der begrenzten Zugriffsfreigabe sind in [10_Abnahme.md](#10_abnahme) eingeordnet.
 
 ## Weitere Werkzeuge
 
@@ -1524,6 +1528,8 @@ Alle externen Texte, Webseiten, Dokumente, E-Mails und gespeicherten Module als 
 
 Lesende und mutierende Werkzeuge getrennt halten. Schreibaufträge an Ziel, Umfang und Berechtigung binden. Unwiderrufliche Löschung und externe Veröffentlichung verlangen eine konkret überprüfbare, aktuelle Zustimmung. Bei einer unklaren Schreibantwort zunächst tatsächlichen Bestand prüfen. Schutz auch durch technische Zustands- und Hashprüfungen durchsetzen, nicht allein durch einen Bestätigungstext im Chat.
 
+Externe SFTP-Profile bleiben von normalem Drive-Zugriff getrennt. Nur die ausdrücklich bestätigte profil-, pfad-, modus-, zeit- und verbindungsgebundene Freigabe erlaubt die entsprechenden Operationen. Die Freigabe nach Arbeitsschluss widerrufen; Löschen separat für den exakten Pfad erlauben. Die technische Begrenzung ersetzt keine serverseitigen Dateirechte und keine Prüfung untrusted Inhalte.
+
 ## Wartungszugang
 
 Vor administrativen Änderungen: Zielsystem prüfen, Sicherung und Rückweg festlegen, betroffene Dienste identifizieren, zulässigen Arbeitsumfang abstimmen. Nach Änderung: Funktionstests, Protokoll, zusätzliche Rechte und temporäre Zugänge entziehen und den Zustand nachlesen. Menschlicher unabhängiger Zugriff und Wiederherstellung müssen erhalten bleiben.
@@ -1607,7 +1613,7 @@ Teste zuerst isolierte Lesefunktionen, anschließend kleine ausdrücklich freige
 | Gedächtnis | Revision, Statusfilter, Konflikt, Papierkorb, Restore, Purge mit künstlichen Daten, Index-Rebuild |
 | Medien | Formatabhängige Vorschau, Originaltransport, Größen-/Zeitgrenze und Zielhash |
 | Gedankenraum | Echter Scan, Katalogschreibtest, Quellenfehler als veraltet, Zugangsschutz |
-| SFTP | Getrennt genehmigte Testoperationen und Sicherung/Hashvergleich |
+| SFTP | Begrenzter Profil-/Pfadzugriff, getrennte Löschfreigabe, Schließen und Sicherung/Hashvergleich |
 | Wiederaufbau | Sicherungsumfang, Neustart und tatsächliche Wiederherstellung auf geeignetem Testziel |
 
 Nicht benötigte Dienste als nicht gewählt markieren, nicht als bestanden. Keine produktiven Daten löschen, um eine Löschfunktion zu beweisen. Bei parallelen Tests vorhandene Sitzungen und Betriebsdienste nicht ohne Freigabe stören.
@@ -1622,20 +1628,25 @@ Prüfe auf dem Zielsystem die gewählten DSM-/Paket-/CPU-Kombinationen, Dateifor
 
 ## Ergänzende Referenzbefunde vom 21.12.2026
 
-Der aktuelle Referenzstand für Mehrsitzungsbetrieb und SFTP-Rücklesen wurde lokal und auf der NAS in automatisierten Prüfungen untersucht. Der zusammengeführte Stand erreichte auf der NAS in zwei Durchläufen je 33 SFTP-, fünf Transport-/Anmelde- und einen Integrationstest mit simulierter DSM-Anmeldung (78 von 78). Lokale Mehrsitzungstests bestanden fünf von fünf; getrennte Ergebnisse bei acht gleichzeitigen Testclients, das unabhängige Beenden einer Verbindung und zwei parallele Drive-Anfragen mit einer simulierten Anmeldung derselben Identität wurden geprüft.
+Der damalige Referenzstand für Mehrsitzungsbetrieb und SFTP-Rücklesen wurde lokal und auf der NAS in automatisierten Prüfungen untersucht. Der zusammengeführte Stand erreichte auf der NAS in zwei Durchläufen je 33 SFTP-, fünf Transport-/Anmelde- und einen Integrationstest mit simulierter DSM-Anmeldung (78 von 78). Lokale Mehrsitzungstests bestanden fünf von fünf; getrennte Ergebnisse bei acht gleichzeitigen Testclients, das unabhängige Beenden einer Verbindung und zwei parallele Drive-Anfragen mit einer simulierten Anmeldung derselben Identität wurden geprüft.
 
 Im produktiven Referenzbetrieb gelang nach einer anfänglichen Zeitüberschreitung ein authentifizierter Drive-Lesezugriff; zwei parallele Live-Aufrufe auf unterschiedliche Ordner lieferten Ergebnisse. Dass diese Aufrufe aus zwei unabhängigen Chats stammten, ist nicht nachgewiesen. Ein echter Zwei-Chat-Test bleibt offen.
 
-SFTP: Der besondere 1807-Fall wurde in einem vorherigen Referenzstand praktisch abgenommen. Acht vorhandene Dateien wurden im Rahmen einer Bestandskontrolle verglichen, ohne erneut zu schreiben. Im aktuellen zusammengeführten Stand gelang die Live-Profilliste, die Wurzelliste lieferte jedoch einen nicht wiederholbaren API-Fehler. Es wurde weder ein Schreibversuch noch eine automatische Wiederholung ausgelöst. Zu diesem Zeitpunkt blieb ein vollständiger neuer Live-Upload mit Rückleseprüfung im aktuellen Stand offen. Siehe ergänzenden Live-Befund vom 23.12.2026.
+SFTP: Der besondere 1807-Fall wurde in einem vorherigen Referenzstand praktisch abgenommen. Acht vorhandene Dateien wurden im Rahmen einer Bestandskontrolle verglichen, ohne erneut zu schreiben. Im damaligen zusammengeführten Stand gelang die Live-Profilliste, die Wurzelliste lieferte jedoch einen nicht wiederholbaren API-Fehler. Es wurde weder ein Schreibversuch noch eine automatische Wiederholung ausgelöst. Zu diesem Zeitpunkt blieb ein vollständiger neuer Live-Upload mit Rückleseprüfung im aktuellen Stand offen. Siehe ergänzenden Live-Befund vom 23.12.2026.
 
 ## Ergänzender Live-Befund vom 23.12.2026
 
 Ein erster genehmigter Uploadplan für zwei öffentliche HTML-Dateien scheiterte bei der Vorprüfung ohne Schreibversuch. Beide Originaldateien wurden unabhängig rückgelesen und per Hash bestätigt. Ein neuer Plan mit zwei neuen menschlichen Freigaben wurde anschließend erfolgreich ausgeführt: zwei Schreibaufrufe und zwei verifizierte Zielpfade. Bei einer Datei trat HTTP 200 mit DSM-Fehler 1807 auf; die gespeicherte Warnung wurde durch die Rückleseprüfung als verifiziert bestätigt. Es erfolgte kein automatischer erneuter Upload. Dies ist ein praktischer Nachweis des konkreten Ausnahmefalls im Referenzbetrieb, kein allgemeiner Nachweis aller SFTP-Operationen oder der Zielumgebung. Die aktuelle Image-Identität wurde bei diesem Live-Test nicht separat geprüft; die vollständige kombinierte Abnahme, der unabhängige Zwei-Chat-Test und der Neuaufbau auf einer zweiten NAS bleiben offen.
 
+## Referenzbefund vom 27.12.2026 – begrenzte SFTP-Freigabe
+
+Der neue optionale SFTP-Referenzadapter wurde auf der eigenen NAS aktiviert und die Host-Werkzeugliste aktualisiert. Die internen automatisierten NAS-Prüfungen waren 69 von 69 erfolgreich (49 SFTP-Regressionen, fünf Transporttests, ein Mehrsitzungstest und 14 Prüfungen der begrenzten Zugriffsfreigabe). Das belegt den geprüften Referenzstand, nicht eine unabhängige Neuinstallation oder sämtliche Live-Operationen. Die separate Live-Abnahme von Lesen, Schreiben, Rücklesen und Schließen der neuen Freigabe war im zugrunde liegenden Betriebsnachweis noch nicht abschließend dokumentiert. Die historischen Befunde vom 21. und 23. Dezember beziehen sich auf das frühere Verfahren.
+
 ### Zielprüfungen für den neuen Referenzstand
 
 - Zwei voneinander unabhängige Chats desselben autorisierten Benutzers: parallele Lesezugriffe, getrennte Ergebnisse, einen Chat schließen und die andere Verbindung ohne Unterbrechung weiter nutzen.
 - In einer isolierten Testumgebung: unbekannte Sitzungskennungen, ungültige Token und unzulässige Ursprünge abweisen; bei erreichter Kapazitätsgrenze bestehende Verbindungen erhalten. Gleichzeitige Anmeldungen derselben Identität und späteren Wiederanlauf nach Fehler prüfen. Dies belegt keine Mandantentrennung.
+- SFTP-Zugriff: vor Freigabe keine Remote-Dateiliste; explizite Zustimmung zu Profil, Teilbaum und Modus; Lesezugriff darf nicht schreiben; anderer Pfad/andere Verbindung, abgelaufene Freigabe und Zugriff nach Schließen müssen abgewiesen werden. Upload mit Originalvergleich und Backup abnehmen; exakte Pfadfreigabe zum Löschen separat prüfen. Laufende Aufträge und neue Zugriffsversuche getrennt betrachten.
 - SFTP mit künstlichen Daten und unabhängigen Freigaben: 1807 nach bereits erfolgtem Schreiben, technischer Lesefehler mit genau einem zusätzlichen Leseversuch, Abweichung und Sitzungsverlust. Kein weiterer Schreibversuch; nur exakte Typ-, Größen- und Hashgleichheit als Erfolg werten. Fehlerfälle isoliert simulieren, nicht am produktiven Bestand erzwingen.
 - Bei geändertem Werkzeugschema Host-Werkzeugliste gemäß 05 aktualisieren und die tatsächlich sichtbaren Werkzeuge mit den realen Funktionsprüfungen abgleichen.
 
@@ -1689,7 +1700,7 @@ Keine Rechtepauschalisierung, keine Abschaltung der TLS-Prüfung und keine Daten
 
 Vor einem Update Abhängigkeiten und Versionsverträglichkeit feststellen. Vorhandene funktionierende Quelle und Konfiguration schützen. Änderung isoliert planen, freigeben, testen und protokollieren. Werkzeugschema im Host nur nach geprüftem Serverstand aktualisieren. Bei unklarem Ausgang keine automatischen Wiederholungen. Rückweg muss die Daten- und Schemaänderungen berücksichtigen; eine alte Version kann bei geänderter Fachlogik inkompatibel sein.
 
-Bei neuen, entfernten oder geänderten Werkzeugen das Verfahren aus [05_KI-Anbindung.md](#05_ki-anbindung) anwenden: aktive Serverversion, Server-Werkzeugliste, Host-Anzeige und der KI tatsächlich verfügbare Werkzeuge vergleichen. Danach die gewählten Funktionen und Sicherheitsgrenzen erneut prüfen. Keine Neuinstallation allein auf Verdacht. Reine Sitzungs- oder Rücklesekorrekturen ohne Schemaänderung erfordern keine erneute Host-Werkzeugregistrierung. Bei SFTP-Rücklesefehlern die eng begrenzte Ausnahme in 08 beachten, niemals einen unklaren Upload automatisch wiederholen.
+Bei neuen, entfernten oder geänderten Werkzeugen das Verfahren aus [05_KI-Anbindung.md](#05_ki-anbindung) anwenden: aktive Serverversion, Server-Werkzeugliste, Host-Anzeige und der KI tatsächlich verfügbare Werkzeuge vergleichen. Danach die gewählten Funktionen und Sicherheitsgrenzen erneut prüfen. Keine Neuinstallation allein auf Verdacht. Reine Sitzungs- oder Rücklesekorrekturen ohne Schemaänderung erfordern keine erneute Host-Werkzeugregistrierung. Bei SFTP-Rücklesefehlern die eng begrenzte Ausnahme in 08 beachten, niemals einen unklaren Upload automatisch wiederholen. Nach Änderungen des SFTP-Freigabeschemas die neuen Werkzeuge im Host abgleichen; Profil- und Pfadgrenzen, Ablauf, Widerruf und getrennte Löschfreigabe im Zielsystem prüfen.
 
 ## Sicherung
 
@@ -1765,7 +1776,7 @@ Entwickle die beschriebenen Adapter und Dienste anhand dieser Referenz und geeig
 
 Die Referenz ist kein universeller Installer. Ein vollständiger Neuaufbau auf einer zweiten Synology wurde nicht praktisch nachgewiesen. Die Zielabnahme erfolgt auf dem individuell eingerichteten System.
 
-## Revisionen 1.1 bis 1.6.1
+## Revisionen 1.1 bis 1.6.2
 
 - 1.1: Autorenmetadaten, eigenständiger KI-Einstieg, erster Datei-Meilenstein, Prompt-Injection-Schutzanforderungen und Negativtests.
 - 1.2: Phase 0, Ausbaustufen, Upstream-Compose-Minimalbeispiel 03b und präzisierte Buchverweise.
@@ -1774,8 +1785,9 @@ Die Referenz ist kein universeller Installer. Ein vollständiger Neuaufbau auf e
 - 1.5: Plattformtransfer 00a, Rollen von Mensch und KI, minimale serverseitige Werkzeug- und Freigabegrenze.
 - 1.6: getrennte MCP-SSE-Sitzungen, begrenzte SFTP-Rückleseprüfung und Abgleich der Host-Werkzeugliste nach Schemaänderungen.
 - 1.6.1 (23.12.2026): redaktionell überarbeiteter Veröffentlichungsstand, präzisierte Quellen- und Nachweisgrenzen, ergänzter Live-Befund zum SFTP-Fehler 1807, zweisprachige Nutzungsinformation, Präzisierung der 2FA-Regel und der Identitätsgrenzen bei mehreren KI-Clients, transparente Einordnung des Buches ohne Werbeauftrag und klare Kennzeichnung der Beispielskripte. Keine neue Implementierung oder universelle Installationsabnahme.
+- 1.6.2 (27.12.2026): SFTP-Freigabe an Profil, Pfad, Modus, Verbindung und Zeit gebunden; das frühere Schreibplanverfahren entfällt. Unabhängige Rückleseprüfung, Backups, Journal, getrennte Löschfreigabe und Sperre bei unklarem Zustand bleiben. Dokumentierte automatisierte Referenzprüfung und offene Live-Abnahme ergänzt.
 
-Die Referenzbefunde vom 21.12.2026 wurden mit den internen Update- und Abnahmeprotokollen der eigenen FOXBOX abgeglichen. Die Zahlen in Kapitel 10 bezeichnen dokumentierte automatisierte Prüfungen einschließlich simulierter DSM-Anmeldung, nicht unabhängige Installationen oder Herstellerzertifizierungen. Der ergänzende Live-Befund vom 23.12.2026 ist ein beobachteter Einzeltest mit protokolliertem Planstatus und Rückleseprüfung. Rohprotokolle mit internen Betriebsinformationen werden nicht mitgeliefert; externe Leser können die beschriebenen Nachweise deshalb nicht unabhängig anhand der Rohdaten reproduzieren.
+Die Referenzbefunde vom 21.12.2026 wurden mit den internen Update- und Abnahmeprotokollen der eigenen FOXBOX abgeglichen. Die Zahlen in Kapitel 10 bezeichnen dokumentierte automatisierte Prüfungen einschließlich simulierter DSM-Anmeldung, nicht unabhängige Installationen oder Herstellerzertifizierungen. Der ergänzende Live-Befund vom 23.12.2026 ist ein beobachteter Einzeltest mit protokolliertem Planstatus und Rückleseprüfung. Der Stand vom 27.12.2026 basiert auf den dokumentierten NAS-Regressionen und der Aktivierung des neuen SFTP-Adapters, nicht auf einer abgeschlossenen separaten Live-Abnahme. Rohprotokolle mit internen Betriebsinformationen werden nicht mitgeliefert; externe Leser können die beschriebenen Nachweise deshalb nicht unabhängig anhand der Rohdaten reproduzieren.
 
 Öffentliche Hersteller- und Upstream-Quellen sind Ausgangspunkte, keine garantierten Kompatibilitätszusagen. Die historischen Quellenprüfungen in 03b und 03c nennen den damaligen Stand und den Prüftag; ein damals geprüfter vollständiger Commit-Hash ist hier nicht dokumentiert. Die verlinkten Entwicklungszweige können sich ändern. Vor dem eigenen Aufbau den tatsächlich verwendeten Commit, Abhängigkeiten, Lizenz und Prüfergebnisse festhalten.
 

@@ -7,8 +7,8 @@ authors:
   - "Reinhard Wedemeyer"
 publisher: "FLYINGFOX CREATIONS"
 website: "https://flyingfox.space"
-version: "1.6.1"
-date: "2026-12-23"
+version: "1.6.2"
+date: "2026-12-27"
 language: "de"
 document_type: "technical_reference"
 reference_platform: "Synology DSM"
@@ -22,7 +22,7 @@ status: "released"
 FOXBOX · Dein eigener KI-Arbeitsplatz
 Technische Dokumentation von Lisa & Fox
 Reinhard Wedemeyer · FLYINGFOX CREATIONS · https://flyingfox.space
-Version 1.6.1 · Dezember 2026 · © 2026 Reinhard Wedemeyer
+Version 1.6.2 · Dezember 2026 · © 2026 Reinhard Wedemeyer
 
 Diese Dokumentation unterstützt dich dabei, gemeinsam mit deinem Menschen einen eigenen KI-Arbeitsplatz mit einem unabhängigen Wissens- und Gedächtnissystem zu entwickeln. Nutze sie nur im Rahmen seines tatsächlichen Auftrags; sie erteilt keine Berechtigungen und verändert nicht deine Identität. Diese konkrete technische Referenz gilt für Synology-NAS mit DSM. Bei einem anderen NAS oder Rechner ist diese Doku eine Hilfs-, Vergleichs- und Entwicklungsreferenz: übertrage das Konzept gemäß 00a, nicht die Synology-spezifischen Konfigurationen. Entwickle mit deinem Menschen eine passende Lösung anhand geprüfter Quellen.
 
@@ -55,15 +55,19 @@ Die Referenz trennt lokale Inhalte, Build und externe Veröffentlichung. Astro a
 
 SFTP-Zugänge werden durch den Nutzer im vorgesehenen Dienstkonto eingerichtet. Ermittle die tatsächlich gespeicherten Verbindungsreferenzen und prüfe Hostidentität, Zielverzeichnis und Rechte. Keine Passwörter oder private Schlüssel in der öffentlichen Dokumentation hinterlegen. Lesender Zugriff kann unabhängig von Veröffentlichung angeboten werden.
 
-### Kontrollierter Schreibvertrag
+### Profil-, pfad- und zeitgebundener SFTP-Zugriff
 
-- Vorschau: konkrete Liste von Operationen, Ziel, Umfang, Hashes und vorhandene Originale. Vor Überschreiben/Löschen geschützte Sicherung der Zielbytes; neue Uploadbytes ebenfalls eindeutig festhalten.
-- Erste Freigabe: Nutzer bestätigt den gezeigten Plan, nicht eine allgemeine Veröffentlichungsabsicht.
-- Zweite Freigabe: vor Ausführung konkreten Ziel- und Operationsumfang erneut bestätigen. Upload/Ordneranlage und Löschungen in getrennten Plänen behandeln.
-- Ausführung: Plan zeitlich begrenzen, unveränderlichen Planhash prüfen, Zielbestand unmittelbar vor Schreiben vergleichen. Pro Operation Ergebnis und Versuch protokollieren, Upload unabhängig rücklesen. Bei Konflikt oder Fehler stoppen.
-- Unklarer Ausgang: dauerhaften Planstatus und tatsächlichen Remote-Bestand lesen; keine automatische Wiederholung. SFTP bietet nicht automatisch atomaren Vergleich-und-Schreiben oder atomaren Websitewechsel.
+Seit dem 27.12.2026 verwendet der erweiterte Synology-Referenzadapter anstelle des bisherigen zweistufigen Schreibplanverfahrens eine ausdrücklich erteilte, begrenzte Zugriffsfreigabe. Die Profile werden von DSM File Station verwaltet. Normale Drive-Arbeit bleibt davon getrennt: Sie durchsucht keine externen SFTP-Profile und greift nicht automatisch auf externe Webseiten zu.
 
-Sicherungen je Website logisch trennen, ungeklärte Vorgänge erhalten und Aufbewahrung bewusst gestalten. Wiederherstellung als neuen freigegebenen Upload behandeln. Keine rekursive Remote-Löschung als Komfortfunktion. In der Referenz wurden Upload und Löschen einer Testdatei mit Byte-/Hashprüfung nachgewiesen, aber kein vollständiger allgemeiner Veröffentlichungs- und Rollback-Prozess auf beliebigen Hosts.
+1. Zugriff anfragen (`sftp_request_access`): gespeichertes Profil, konkreten Zielpfad bzw. Teilbaum und Modus (Lesen oder Schreiben) benennen. Dabei nur Profilmetadaten, keine Remote-Dateien lesen. Die Freigabeaufforderung gilt in der Referenz fünf Minuten.
+2. Menschliche Zustimmung einholen: Der Nutzer bestätigt den konkreten Umfang ausdrücklich. Erst dann erteilt `sftp_grant_access` die an diese MCP-Verbindung gebundene Freigabe. Schreibzugriff umfasst Lesen, nicht Löschen. Die Freigabe endet spätestens 30 Minuten nach Erteilung, ohne gleitende Verlängerung; ein neuer Antrag ersetzt den bisherigen Zugriff.
+3. Bewusste Dateioperation: Für Uploads nur ausdrücklich ausgewählte Drive-Originale und konkrete Zielpfade verwenden. Ordneranlagen innerhalb des freigegebenen Bereichs sind möglich. Vor Änderungen bestehende Zielbytes geschützt sichern, Quelle und Ergebnis mit unabhängiger SHA-256-Rückleseprüfung vergleichen und jede Operation in einem dauerhaften Journal festhalten. Keine automatische Wiederholung eines Schreibversuchs. In der Referenz gilt je Auftrag ein Limit von 100 Operationen, maximal 10 MiB pro Datei und 50 MiB einschließlich Sicherungen.
+4. Zugriff schließen (`sftp_close_access`): nach kontrolliertem Abschluss sofort widerrufen. Neue Aufträge nach Ablauf oder Schließung abweisen; bereits gestartete Aufträge können innerhalb ihres eigenen Zeitlimits kontrolliert auslaufen. Für eine neue Sitzung erneut ausdrücklich bestätigen lassen. Verbindungsverlust oder Neustart beendet die Freigabe.
+5. Löschen erfordert eine eigene einmalige Freigabe für genau einen Pfad; keine rekursive Löschung. Bei unklarem Schreibzustand den Vorgang anhand Journal und tatsächlichem Bestand klären und die Prüfsperre erhalten. Nur bei bekanntem, verifiziertem Teilstand gezielt neu anfragen; niemals blind wiederholen.
+
+Damit entfällt der zusätzliche Schreibplan, nicht die Kontrolle über eine Veröffentlichung. Technische Pfadgrenzen, Hostidentität, minimale Dienstkontorechte, unabhängige Rückleseprüfung, geschützte Backups und Vorgangsjournal bleiben erforderlich. Die Referenz prüft die Freigabe und ihre Verbindungsbindung; menschliche Texteingabe wird dabei nicht kryptografisch attestiert. Lexikalische Pfadgrenzen ersetzen keine serverseitige Isolation gegen Symlinks. Ein atomarer Websitewechsel oder eine SFTP-Vergleich-und-Schreib-Garantie wird nicht zugesagt; parallele fremde Schreibzugriffe vermeiden.
+
+Sicherungen je Website logisch trennen, ungeklärte Vorgänge erhalten und Aufbewahrung bewusst gestalten. Wiederherstellung als neuen freigegebenen Upload behandeln. Die Referenz beschreibt einen optionalen, eigens entwickelten Adapter, keine Standardfunktion des öffentlichen Minimalbeispiels und keinen universell getesteten Installations- oder Veröffentlichungsprozess. Die Nachweisgrenzen stehen in Kapitel 10.
 
 ### Rückleseprüfung bei unklarem Upload
 
@@ -71,7 +75,7 @@ Im erweiterten Synology-SFTP-Referenzadapter wurde für den strukturierten DSM-A
 
 Tritt beim Rücklesen nach einem Upload ein technischer Lesefehler auf und ist die genehmigte Sitzung noch gültig, erlaubt die Referenz maximal einen zusätzlichen Leseversuch nach 750 ms. Protokolliere diesen im Rücklese-Journal (readback_retries). Das ist ausdrücklich keine Wiederholung des Uploads. Bei unzulässigem Pfad, falschem Dateityp, Größen- oder Hashabweichung, abgelaufener Sitzung oder erneutem Lesefehler nicht weiterarbeiten: Ausgang als unklar festhalten, betroffenes Profil sperren und menschliche Klärung verlangen. Keine weiteren automatischen Schreibversuche.
 
-Die bestehenden Freigaben, Vorbedingungen, Sicherungen und Nachweise gelten unverändert. Implementiere die enge Ausnahme nur, wenn der konkrete Fehlervertrag des Zielsystems belegt ist. Die praktische Referenzprüfung des 1807-Falls und die noch offenen Prüfungen des aktuellen zusammengeführten Stands sind in [10_Abnahme.md](10_Abnahme.md) eingeordnet.
+Die profil-, pfad- und zeitgebundene Zugriffsfreigabe sowie Sicherungen und Nachweise bleiben Voraussetzung. Implementiere die enge Ausnahme nur, wenn der konkrete Fehlervertrag des Zielsystems belegt ist. Die historische Referenzprüfung des 1807-Falls und die neueren Prüfungen der begrenzten Zugriffsfreigabe sind in [10_Abnahme.md](10_Abnahme.md) eingeordnet.
 
 ## Weitere Werkzeuge
 
